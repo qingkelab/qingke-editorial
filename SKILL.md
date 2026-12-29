@@ -333,7 +333,7 @@ Diagram rules:
 - Add a caption that explains the takeaway, not merely the objects.
 - Keep diagrams readable at final export size.
 - Never invent numerical axes or data points.
-- Prefer clean technical line art:
+- Keep line art hand-drawn and structurally clean:
   - 1–1.25 px rules;
   - black / gray strokes;
   - teal for one or two focal nodes;
