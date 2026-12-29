@@ -13,7 +13,7 @@ The visual reference is a minimalist Chinese technical magazine / research field
 
 - white paper-like canvas;
 - black or near-black typography;
-- restrained fluorescent-yellow highlights;
+- restrained Qingke teal highlights (`#8FDCD4`);
 - strong Chinese and English serif typography;
 - carefully controlled two-column layouts;
 - thin rules, dashed technical boxes, compact annotations;
@@ -32,7 +32,7 @@ This is not an image-generation-only workflow. The publication must be built fro
 - **Use code for precision.** HTML/CSS for layout, SVG for diagrams, and Playwright/Chromium for rendering.
 - **Never rasterize the whole publication during authoring.** Export images only after the HTML/PDF layout is stable.
 - **No fake handwriting or pseudo-Chinese.** Use real text and verified fonts. Do not generate text inside AI images.
-- **Avoid overdesign.** Keep the palette restrained and use yellow only for emphasis.
+- **Avoid overdesign.** Keep the palette restrained and use the teal accent only for emphasis.
 - **Check every page visually.** A successful browser render is not proof of correct pagination.
 
 ## 3. When to use this skill
@@ -81,7 +81,7 @@ page:
 palette:
   ink: "#171717"
   muted: "#666666"
-  yellow: "#F7E45B"
+  accent: "#8FDCD4"
   line: "#B8B8B8"
   pale: "#F5F5F1"
 typography:
@@ -209,7 +209,7 @@ Use:
 
 - white as the dominant background;
 - near-black for text;
-- fluorescent yellow for selective emphasis;
+- Qingke teal (`#8FDCD4`) for selective emphasis;
 - gray for rules and secondary text.
 
 Avoid:
@@ -232,7 +232,7 @@ Avoid:
 
 ### 6.4 Highlight treatment
 
-Use a yellow marker effect behind selected phrases, not entire paragraphs.
+Use a teal marker effect behind selected phrases, not entire paragraphs.
 
 Example:
 
@@ -240,8 +240,8 @@ Example:
 .marker {
   background: linear-gradient(
     transparent 12%,
-    #F7E45B 12%,
-    #F7E45B 88%,
+    #8FDCD4 12%,
+    #8FDCD4 88%,
     transparent 88%
   );
   padding: 0 .12em;
@@ -250,14 +250,14 @@ Example:
 }
 ```
 
-Yellow is a **semantic role**, not decoration. Reserve it for:
+The accent is a **semantic role**, not decoration. Reserve it for:
 
 - one pivotal claim per page (the sentence you would quote in a summary);
 - the chosen option / focal node in a diagram;
 - the recommended row in a comparison table;
 - the "after" state in a before/after pair.
 
-Budget: ≤3 markers per page, ≤2 yellow elements per diagram, ≤1 yellow table row. If everything is highlighted, nothing is.
+Budget: ≤3 markers per page, ≤2 accent elements per diagram, ≤1 accent table row. If everything is highlighted, nothing is.
 
 ### 6.5 Qingke characters (official assets — do not redraw)
 
@@ -295,7 +295,7 @@ Reproduce this skeleton instead of inventing a new layout per page. Measured on 
 - **Bottom self-check line**: hairline rule, then a label (`架构自检`) and one actionable question derived from the page's argument. On every content page.
 - **Footer**: left `青稞社区 · qingkeai.online`（站点文字做成可点击链接，`<a href="https://qingkeai.online">`；如用 handle，则 `@handle · role @company`），right page mark, grey 9–10 px.
 
-Reusable devices: drop cap on the opening paragraph of a section; circled numerals ①②③; inline code chips; yellow reserved for the chosen/focal element.
+Reusable devices: drop cap on the opening paragraph of a section; circled numerals ①②③; inline code chips; the teal accent reserved for the chosen/focal element.
 
 Measured on the reference carousel (1800 × 2400 px, 8 pages, 3:4):
 
@@ -304,11 +304,11 @@ margins      left/right 6.3%, top ~3.4% to the running head, bottom 2.5%
 columns      main 60.1%  |  gutter 5.3%  |  margin column 20.9%
 type @1200   running head 13–14px · section title ~48px · body 26–27px · caption 18px
 line pitch   ≈ 1.55× body size
-colors       ink #191715 · marker #FBE77C · hairline #B9B9B9 · paper #FFFFFF
+colors       ink #191715 · reference marker #FBE77C · hairline #B9B9B9 · paper #FFFFFF
 page count   8 (cover + 6 content pages + closing)
 ```
 
-These are proportions, not pixel constants: scale them to the chosen page size (e.g. A4 at 1240 × 1754). The reference carrot-yellow is slightly softer than the `#F7E45B` token; either is acceptable as long as one yellow is used consistently across the whole set.
+These are proportions, not pixel constants: scale them to the chosen page size (e.g. A4 at 1240 × 1754). The measured marker is the reference's carrot-yellow; the Qingke house accent is teal `#8FDCD4`. Keep exactly one accent consistently across the whole set.
 
 ## 7. Diagram system
 
@@ -336,7 +336,7 @@ Diagram rules:
 - Prefer clean technical line art:
   - 1–1.25 px rules;
   - black / gray strokes;
-  - yellow for one or two focal nodes;
+  - teal for one or two focal nodes;
   - dashed borders for optional, external, or uncertain boundaries;
   - restrained fills.
 
@@ -346,14 +346,40 @@ If a diagram is too complex for one page, split it into stages or use a table.
 
 The reference diagrams read as hand-drawn but are rigidly structured:
 
-- stroke 1.2–1.6 px, ink `#171717`; optional 1–2 px wobble (SVG filter or slightly irregular paths); corners square, never rounded;
+- stroke 1.2–1.6 px, ink `#171717`; hand-drawn wobble is required: 1–3 px bows, corners overshoot by 1–3 px, square corners, never rounded;
 - dashed boxes (`stroke-dasharray: 5 4`) = the old / rejected / uncertain side; solid boxes = the chosen side;
-- exactly one or two elements per diagram filled `#F7E45B` — the focal node or recommended option;
-- arrows straight or elbow, small arrowheads (6–8 px); reserve dashed curved arrows for mascot callouts;
+- exactly one or two elements per diagram filled `#8FDCD4` — the focal node or recommended option;
+- arrows straight or elbow with a gentle curve, open V arrowheads (6–8 px); reserve dashed curved arrows for mascot callouts;
 - in-box text 12–14 px: bold title line + lighter supporting line, max two lines per box;
 - step labels use circled numerals ①②③ above or at the top-left of the box;
 - side-by-side comparisons carry short headers (e.g. 传统模式… / 下一代…) and a one-word label on the arrow between them (e.g. 解耦);
-- bar comparisons are horizontal and paired: hollow outline vs solid black vs yellow fill, value + unit at the right end, grouped ①②③ with a source node.
+- bar comparisons are horizontal and paired: hollow outline vs solid black vs teal fill, value + unit at the right end, grouped ①②③ with a source node.
+
+### Hand-drawn linework (required house style)
+
+Every line that belongs to a figure, frame, rule, or table reads as hand-drawn — not as a default vector diagram:
+
+- **SVG geometry**: replace every `<rect>` stroke with a jittered path (quadratic segments, 1–3 px bows) whose four sides overshoot the corners; turn straight arrow paths into gentle curves and use open V arrowheads. Keep fills flat and crisp; never distort text.
+- **HTML borders and rules**: keep the layout width but make the original border transparent; draw a same-width line on a `::before` / `::after` overlay and pass it through an SVG turbulence + displacement filter. Use separate filters for thin horizontal lines, thin vertical lines, and box frames so the filter region never clips the wobble.
+- **Which elements**: diagram boxes/arrows/bars, table rules, running-head and self-check rules, TOC and list rules, callout-box frames, stat-grid lines, and illustration frames. Text, marker highlights, and flat colour fills stay clean.
+- **Do not** run a global filter over a text container: it corrupts glyphs and the PDF text layer. The filter goes only on shape geometry or a border-only pseudo-element.
+
+Minimal filter set (object-bounding-box regions; `baseFrequency` ~0.03–0.04, `scale` 2.6–3.0):
+
+```html
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <filter id="inkline" x="-5%" y="-800%" width="110%" height="1700%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="inkbox" x="-3%" y="-10%" width="106%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs></svg>
+```
+
+Example: `.runhead{border-bottom-color:transparent} .runhead::after{content:"";position:absolute;left:0;right:0;bottom:-1px;border-bottom:1px solid var(--hair);filter:url(#inkline);pointer-events:none}` (the parent needs `position:relative`). Keep the original border width and transparent colour so pagination does not shift.
 
 ### Figure and table captions
 
@@ -547,13 +573,14 @@ Before delivery, verify:
 ### Visual
 
 - White background remains clean.
-- Yellow highlights are selective.
+- Teal highlights are selective.
 - Typography hierarchy is consistent.
 - Diagrams are legible at actual reading size.
+- Every figure frame, arrow, chart bar, table rule, and ink rule reads as hand-drawn; text and flat fills stay crisp.
 - Decorative elements do not compete with content.
 - All pages look like one coherent publication.
 - Exactly one mascot element per page (top-right or margin column, dashed arrow); it is one of the official Qingke assets (`assets/qingke-*.{png,jpg}`), not a redrawn character; no text inside the drawing.
-- Yellow budget respected: ≤3 markers, ≤2 yellow elements per diagram, ≤1 yellow table row per page.
+- Accent budget respected: ≤3 markers, ≤2 teal elements per diagram, ≤1 teal table row per page.
 - Elements are flat: square corners, hairlines, no drop shadows, no gradients, no rounded cards.
 
 ### Export
@@ -641,7 +668,7 @@ If the user provides a visual reference, treat it as a reference for layout, hie
   --ink: #171717;
   --muted: #686868;
   --line: #bcbcbc;
-  --marker: #f7e45b;
+  --marker: #8fdcd4;
   --soft: #f5f5f1;
   --serif-cn: "Noto Serif CJK SC", "Songti SC", serif;
   --serif-en: Georgia, "Times New Roman", serif;
@@ -756,7 +783,7 @@ When in doubt:
 - improve hierarchy;
 - make diagrams clearer;
 - keep the page white;
-- use yellow sparingly;
+- use the teal accent sparingly;
 - make every output reproducible.
 
 ## 16. Pitfalls seen against the reference
@@ -764,7 +791,8 @@ When in doubt:
 - **Mascot too large or centred.** It belongs at ~8–10% of page width, top-right, with a dashed arrow; never beside the title and never overlapping text.
 - **Sidebar repeating the main text.** The margin column earns its space with sources, numbers, caveats and tangents. If it restates the body, delete it.
 - **Caption without a takeaway.** `图 3.1 架构图` is not a caption. State what the reader should conclude.
-- **Yellow flooding.** Yellow marks the claim, the chosen option, the focal node. Body text stays ink; if a paragraph needs emphasis, rewrite it.
+- **Accent flooding.** Teal marks the claim, the chosen option, the focal node. Body text stays ink; if a paragraph needs emphasis, rewrite it.
+- **Vector-perfect frames.** Perfectly straight rectangle borders and geometric triangle arrowheads make a diagram look like a default chart. Redraw them as hand-drawn paths, or the page breaks the field-note illusion.
 - **Cards, shadows, rounded corners, gradients.** The reference is flat: square corners, hairlines, dashed boxes, white paper. These effects read as "template" and break the field-note feel.
 - **Missing bottom self-check.** It is the device that turns a page from a slide into a field note: one actionable question derived from that page's argument.
 - **Running head / page mark inconsistency.** Same position, same size, same rule weight on every page; page marks must equal the real count.
