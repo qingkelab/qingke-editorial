@@ -65,7 +65,7 @@ Before production, identify the following from the request and source material:
 - `language`: default to the source language;
 - `brand`: default Qingke editorial style if the user asks for Qingke;
 - `output_formats`: default PDF + per-page PNG + editable HTML;
-- `assets`: supplied figures, logos, photos, author avatar, and fonts; plus this skill's `assets/qingke-*` character files.
+- `assets`: supplied figures, logos, photos, author avatar, and fonts; plus this skill's `assets/qingke-*` character files. Source images embedded in an article must be downloaded and inspected before design — see §5.4.
 
 If a critical choice is missing, make a sensible default and state it briefly. Ask only if proceeding would materially risk producing the wrong artifact.
 
@@ -124,6 +124,7 @@ Extract and preserve:
 - equations and symbols;
 - tables, metrics, datasets, and model names;
 - figure captions and source references;
+- images embedded in the source: URL, caption/alt text, dimensions, and the paragraph they sit beside;
 - limitations and caveats;
 - references and links.
 
@@ -176,6 +177,28 @@ When source content is too long:
 - never remove a caveat that changes the meaning of a claim.
 
 Do not fabricate a quotation. If using quotation marks, preserve the source wording exactly and keep the quoted passage short.
+
+### 5.4 Source images
+
+Before designing, scan the source (article HTML, PDF, Markdown package) for embedded images. List each with its URL, caption/alt text, dimensions, and the paragraph it belongs to; download and inspect them. Do not guess what an image shows from its filename.
+
+This house style redraws conceptual diagrams as hand-drawn SVG. Choose **one** representation per idea:
+
+- **The hand-drawn figure already covers it** → keep the hand-drawn version; do not insert the raster image. Duplicating the same idea in two visual languages is the default failure.
+- **The image adds information the redraw does not carry** — a photograph, a UI screenshot, a paper figure with data or experimental setup, an author portrait, a product image — → insert it at the place that cites it, with a numbered caption and a source credit.
+- **No hand-drawn equivalent exists** → use the image as-is, inside the hand-drawn frame, if it is legible; if it is low-resolution or cluttered, redraw its logic and cite the source instead.
+- **Never** insert an image just to fill white space or decorate a page.
+
+Placement:
+
+- site the image next to the claim it supports; never park it in an unrelated margin;
+- full main-column width, or at most half width for a portrait/logo, aligned to the left edge of the main column;
+- caption below, stating the takeaway and the credit: `原图：<source URL>`; number it `图 X.Y` with the section prefix and cite that number in the body;
+- keep the native aspect ratio; crop only irrelevant outer margins; never stretch, recolour, or restyle the image itself. The frame/border follows the hand-drawn house rule;
+- if the page is already full, add a page or replace lower-value content and renumber the page marks — do not shrink the image below legibility.
+
+Record in `content.json` / the delivery note which source images were considered, which were inserted, and which were skipped as duplicates.
+
 
 ## 6. Visual language
 
@@ -312,7 +335,7 @@ These are proportions, not pixel constants: scale them to the chosen page size (
 
 ## 7. Diagram system
 
-Use SVG for diagrams whenever possible. Keep labels as real text, not embedded raster text.
+Use SVG for diagrams whenever possible. Keep labels as real text, not embedded raster text. If the source carries images, run the §5.4 check first: redraw the ideas already covered by a hand-drawn figure; insert only the images that add information it does not carry.
 
 Supported diagram patterns:
 
@@ -576,6 +599,7 @@ Before delivery, verify:
 - Teal highlights are selective.
 - Typography hierarchy is consistent.
 - Diagrams are legible at actual reading size.
+- Source images were checked; only images that add information beyond the hand-drawn figures are inserted, with numbered captions and credits.
 - Every figure frame, arrow, chart bar, table rule, and ink rule reads as hand-drawn; text and flat fills stay crisp.
 - Decorative elements do not compete with content.
 - All pages look like one coherent publication.
@@ -606,6 +630,7 @@ Also provide a short note describing:
 - export formats;
 - any content that was omitted or condensed;
 - any unavailable fonts or assets;
+- source images considered, inserted, or skipped as duplicates of hand-drawn figures;
 - any assumptions made.
 
 Do not claim that an artifact is editable if only a flattened image was produced.
@@ -614,13 +639,13 @@ Do not claim that an artifact is editable if only a flattened image was produced
 
 Follow this sequence for every task:
 
-1. **Inspect source** — read the complete supplied content and identify assets.
+1. **Inspect source** — read the complete supplied content and identify assets; download and inspect every embedded source image (see §5.4).
 2. **Create content map** — title, thesis, sections, evidence, diagrams, references.
 3. **Plan pages** — allocate content and visual elements before coding.
 4. **Tear down the reference** (when an image or link is supplied) — before drawing anything, write down: page ratio and size, margin and column widths, type scale (title / body / caption / marginalia), colour roles, recurring components (running head, margin notes, self-check line, footer), diagram conventions, mascot placement, and the page count. Encode these as tokens and components; do not copy the reference's specific wording, logo, or character artwork.
 5. **Choose visual direction** — default to Qingke editorial unless user requests another style.
 6. **Build HTML/CSS** — use reusable components and design tokens.
-7. **Draw diagrams** — create source-grounded SVG diagrams.
+7. **Draw diagrams** — create source-grounded SVG diagrams and insert source images only where they add information beyond the hand-drawn figure.
 8. **Render** — export PDF and page PNGs.
 9. **Inspect** — visually inspect every page, not only the cover.
 10. **Revise** — fix content, typography, pagination, and visual defects.
@@ -792,6 +817,7 @@ When in doubt:
 - **Sidebar repeating the main text.** The margin column earns its space with sources, numbers, caveats and tangents. If it restates the body, delete it.
 - **Caption without a takeaway.** `图 3.1 架构图` is not a caption. State what the reader should conclude.
 - **Accent flooding.** Teal marks the claim, the chosen option, the focal node. Body text stays ink; if a paragraph needs emphasis, rewrite it.
+- **Image dumping or duplicate figures.** A screenshot of a diagram that is already redrawn as a hand-drawn figure is not a supplement. Insert the source image only when it carries information the redraw does not (photo, UI screenshot, paper figure with data, portrait); otherwise keep the hand-drawn version and cite the source.
 - **Vector-perfect frames.** Perfectly straight rectangle borders and geometric triangle arrowheads make a diagram look like a default chart. Redraw them as hand-drawn paths, or the page breaks the field-note illusion.
 - **Cards, shadows, rounded corners, gradients.** The reference is flat: square corners, hairlines, dashed boxes, white paper. These effects read as "template" and break the field-note feel.
 - **Missing bottom self-check.** It is the device that turns a page from a slide into a field note: one actionable question derived from that page's argument.
