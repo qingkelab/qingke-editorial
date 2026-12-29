@@ -293,7 +293,7 @@ Reproduce this skeleton instead of inventing a new layout per page. Measured on 
 - **Asymmetric two-column body**: main column ≈ 62–64% width, margin column ≈ 28–30%, separated by whitespace only, never a vertical rule. The margin column carries provenance, caveats, side evidence, and tangents — never a restatement of the main column.
 - **Diagram / table band**: full main-column width. Caption below diagrams (`图 3.1 <one-sentence takeaway>`); table caption above (`表 2.1 <title>`).
 - **Bottom self-check line**: hairline rule, then a label (`架构自检`) and one actionable question derived from the page's argument. On every content page.
-- **Footer**: left `@handle · role @company`, right page mark, grey 9–10 px.
+- **Footer**: left `青稞社区 · qingkeai.online`（站点文字做成可点击链接，`<a href="https://qingkeai.online">`；如用 handle，则 `@handle · role @company`），right page mark, grey 9–10 px.
 
 Reusable devices: drop cap on the opening paragraph of a section; circled numerals ①②③; inline code chips; yellow reserved for the chosen/focal element.
 
