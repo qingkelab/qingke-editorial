@@ -1549,22 +1549,26 @@ main:focus {
   width: min(100%, 280px);
   margin: 0;
   justify-self: end;
+  padding: 10px 10px 0;
+  background: var(--paper);
+  box-shadow: 14px 14px 0 var(--marker);
+  transform: rotate(1.4deg);
 }
 
 .footer-portrait img {
+  display: block;
   width: 100%;
-  border: 1px solid rgba(247, 245, 239, .36);
-  filter: grayscale(1) contrast(1.03);
 }
 
 .footer-portrait figcaption {
-  margin-top: 11px;
-  color: var(--on-dark-muted);
+  margin: 0;
+  padding: 10px 2px 11px;
+  color: var(--ink-2);
   font-family: var(--sans);
   font-size: 11px;
   line-height: 1.5;
   letter-spacing: .05em;
-  text-align: right;
+  text-align: left;
 }
 
 .footer-eyebrow {
