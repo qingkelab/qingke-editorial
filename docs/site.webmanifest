@@ -1,0 +1,23 @@
+{
+  "name": "青稞 Editorial",
+  "short_name": "青稞 Editorial",
+  "description": "把论文、长文和 Talk 实录，排成能读完的小册子。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#f6f4ee",
+  "theme_color": "#f6f4ee",
+  "icons": [
+    {
+      "src": "favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

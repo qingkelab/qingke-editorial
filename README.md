@@ -2,6 +2,10 @@
 
 青稞社区的技术文章排版技能：把论文、长文、Talk 实录与调研笔记，做成**可编辑**的 3:4 轮播、纵向小册子或多页 PDF。
 
+[![青稞 Editorial 产品页](docs/assets/meta/og.jpg)](https://qingkelab.github.io/qingke-editorial/)
+
+在线产品页：[qingkelab.github.io/qingke-editorial](https://qingkelab.github.io/qingke-editorial/)（源文件在 `docs/`，由 GitHub Pages 发布）
+
 - **风格**：白纸底、黑色衬线、青稞青（`#8FDCD4`）强调、手绘线条图表与边框、左右不对称双栏（正文 + 页边注）、底部自检行
 - **技术路线**：HTML/CSS 排版 + SVG 重绘图表 + 无头 Chromium 渲染；文本与图表保持可编辑，不整页栅格化
 - **人物资产**：内置青稞研究员与青稞团子（见 `assets/`），不重画、不 AI 重生成
@@ -21,7 +25,8 @@ qingke-editorial/
 │   └── rendering-and-qa.md        实现结构、打印 CSS、渲染命令、硬门禁与目检
 ├── scripts/
 │   └── render_cards.mjs           渲染每页 PNG/PDF 并运行布局质检（无 npm 依赖）
-└── assets/                        青稞人物素材
+├── assets/                        青稞人物素材
+└── docs/                          产品页（GitHub Pages 源文件）
 examples/
   rsi-8pages.pdf                   示例：读懂 RSI（8 页 3:4）
   agent-sandbox-9pages.pdf         示例：FS 是 State，OS 是 Compute（9 页 3:4）
@@ -29,7 +34,7 @@ examples/
 
 ## 安装
 
-把运行时需要的四部分复制到技能目录（`README.md` 与 `examples/` 留在仓库里即可）：
+把运行时需要的四部分复制到技能目录（`README.md`、`examples/` 与 `docs/` 留在仓库里即可）：
 
 ```bash
 mkdir -p ~/.agents/skills/qingke-editorial
@@ -39,7 +44,7 @@ cp -R references scripts assets ~/.agents/skills/qingke-editorial/
 
 这样 `SKILL.md` 里的 `references/` 链接、`scripts/render_cards.mjs` 和 `assets/` 都会随包可用；技能目录名应与 frontmatter 的 `name`（`qingke-editorial`）一致。
 
-渲染脚本要求 Node.js 22+（使用内置 WebSocket）和本机 Chrome/Chromium；不需要 `npm install`。
+Agent 需要能读写文件并运行命令；渲染脚本要求 Node.js 22+（使用内置 WebSocket）和本机 Chrome/Chromium，不需要 `npm install`。
 
 ## 使用
 
