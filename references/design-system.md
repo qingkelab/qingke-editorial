@@ -96,26 +96,27 @@ Marker rules:
 
 ## 5. Qingke characters
 
-The official Qingke illustration characters are the community's own assets. They are drawn in the style of an AI-avatar mascot: **青稞研究员** (dark green long hair, a barley-leaf hairclip, green hoodie) plus **青稞团子** (a round cream dumpling with a sprout). Keep them as supplied: do not redraw, restyle, re-pose, or AI-regenerate them, and do not recolour them beyond the grayscale treatment allowed below.
+The official Qingke illustration characters are the community's own assets. They are drawn in the style of an AI-avatar mascot: **青稞研究员** (dark green long hair, a barley-leaf hairclip, green-and-cream hoodie) plus **青稞团子** (a round cream dumpling with a sprout). Keep them as supplied: do not redraw, restyle, re-pose, or AI-regenerate them, and keep them in their original full colour. Do not desaturate, duotone, or recolour them.
 
 Use the files in `assets/` beside this skill:
 
 | File | Character | Size | Typical use |
 | --- | --- | --- | --- |
-| `assets/qingke-girl.jpg` | 青稞研究员, the main figure | 1100 × 1095 JPG | cover / closing / section-head illustration |
+| `assets/qingke-researcher.webp` | 青稞研究员, official portrait (transparent, full colour) | 1290 × 1219 WebP | cover / closing / section-head / footer illustration |
+| `assets/qingke-girl.jpg` | 青稞研究员 at her desk with 青稞团子 | 1100 × 1095 JPG | scene cover / supporting illustration |
 | `assets/qingke-illustration.jpg` | Landscape scene with researcher, dumpling, lake, and hills | 3830 × 1095 JPG | 3.5:1 band on a cover or article header |
 | `assets/qingke-mascot.png` | 青稞团子, the mascot/logo | 150 × 150 PNG | margin colophon at 88–100 CSS px, beside the author line |
 | `assets/qingke-mascot-scene.jpg` | The dumpling in a lakeside scene | 880 × 665 JPG | supporting illustration |
 
 Rules:
 
-- the researcher is the main figure; the dumpling is her companion. On a brand cover use the researcher (or the wide illustration); on interior pages use the dumpling in the margin;
+- the researcher is the main figure; the dumpling is her companion. On a brand cover use the researcher portrait (or the wide illustration); on interior pages use the dumpling in the margin;
 - on interior pages, one character device per page, anchored top-right or at the top of the margin column, about 8–10% of page width, with a short dashed curved arrow pointing at the page's focal sentence;
 - a cover may carry the main researcher illustration and a small mascot colophon; the closing page may carry a mascot guide. Do not repeat the same large character twice on one page;
-- field-note pieces may render the character in grayscale (`filter:grayscale(1) contrast(1.05)`); use full colour on brand covers or illustrated bands;
+- keep every character in full colour on covers, interior pages, and field-note pieces; never apply a grayscale or monochrome treatment. When a dark field needs a calmer image, mount the full-colour illustration on a paper-coloured card;
 - keep the sprout, leaf hairpin, and the top of the head intact; never crop them;
 - never place text over a character; never replace the asset with an imitated character;
-- resolution is the ceiling: at 1.5× keep the 150 px logo at ≤100 CSS px; the girl crop supports roughly 1000 px of display width; a 3.5:1 band can run across a full page;
+- resolution is the ceiling: at 1.5× keep the 150 px logo at ≤100 CSS px; the portrait supports roughly 1200 px of display width, and the desk crop roughly 1000 px; a 3.5:1 band can run across a full page;
 - if the official assets are missing, use a simple original SVG placeholder and say so.
 
 Copy the **device** (small recurring character, top-right, dashed arrow), not another publication's artwork.

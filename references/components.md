@@ -59,7 +59,7 @@ The cover carries the researcher illustration, an author/source line, the openin
     </div>
   </div>
   <figure class="char">
-    <img src="assets/qingke-girl.jpg" alt="青稞研究员">
+    <img src="assets/qingke-researcher.webp" alt="青稞研究员">
     <figcaption>青稞研究员 · 社区插画</figcaption>
   </figure>
 </div>
@@ -228,11 +228,11 @@ If a date range does not fit the large type, keep it on one line at a smaller si
 
 ```css
 .guide{position:relative;display:flex;justify-content:flex-end;margin-bottom:10px;height:80px}
-.guide img{width:74px;height:74px;border-radius:50%;filter:grayscale(1) contrast(1.05);opacity:.95}
+.guide img{width:74px;height:74px;border-radius:50%}
 .guide svg{position:absolute;right:80px;top:6px;width:74px;height:40px}
 ```
 
-Use the official mascot file; do not redraw it. The curved dashed arrow is the house character device.
+Use the official mascot file in full colour; do not redraw it or apply a grayscale filter. The curved dashed arrow is the house character device.
 
 ## 9. Closing modules
 
