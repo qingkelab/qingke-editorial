@@ -128,7 +128,7 @@ Layout and visual:
 - Every page fits; no clipping, overlap, accidental blank pages, or detached captions.
 - Page marks run `1 / N` … `N / N` and match the real count.
 - Every content page has the skeleton: running head, page mark, main + margin columns, bottom self-check, footer with a clickable link. A standalone one-page cover may omit these.
-- Figures and tables are numbered by section and cited by number.
+- Content figures and tables are numbered by section and cited by number.
 - Linework is hand-drawn; text and markers are crisp; no second accent, no drop shadows or rounded cards, and no decorative gradients (the flat marker band is the only permitted gradient).
 - Teal stays within budget: ≤3 markers per page, ≤2 diagram elements, ≤1 accent table row.
 - Official character assets are intact and uncropped; every interior page carries one character device (usually the mascot). The cover may additionally carry the researcher and a small mascot colophon.

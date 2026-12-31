@@ -153,7 +153,7 @@ If you cannot hand-draw a complex chart through filters, build clean SVG geometr
 
 - Figure captions go below; table captions go above.
 - A caption states the takeaway, not a label. `图 3.1 同一个长任务横跨五步调用，仅两步需要 Linux…` is correct; `图 3.1 架构图` is not.
-- Every figure and table is numbered with its section prefix (`图 0.1`, `图 1.1`, `表 5.1`), and every body reference uses that number.
+- Every content figure and table is numbered with its section prefix (`图 0.1`, `图 1.1`, `表 5.1`), and every body reference uses that number. Character illustrations and mascot guides are page furniture; they use a descriptive caption but not a figure number.
 - A caption may state that a chart is a schematic or an editorial synthesis (`示意，不是实测`). Keep that qualifier visible.
 - If the figure is a redraw of a source figure, cite the source in the caption or the page note; never present it as original data.
 - Source images inserted rather than redrawn use the caption/credit rule in `content-craft.md`.
